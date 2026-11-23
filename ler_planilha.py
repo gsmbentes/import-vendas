@@ -7,8 +7,11 @@ ws = wb.active
 erros = []
 vendas_validas = []
 
-for numero , linha in enumerate(ws.iter_rows(min_row=2,values_only =True),start=2):
+for numero, linha in enumerate(ws.iter_rows(min_row=2, max_col=4, values_only=True), start=2):
     data,produto,quantidade,valor=linha
+
+    if all(c is None for c in linha):
+      continue
 
     if not produto:
         erros.append('linha ({}): produto não informado!'.format(numero))
@@ -22,9 +25,12 @@ for numero , linha in enumerate(ws.iter_rows(min_row=2,values_only =True),start=
         erros.append('linha ({}): quantidade deve ser maior que zero!'.format(numero))
         continue
     
-    if not isinstance(valor, (int, float)):
-        erros.append('linha ({}): valor inválido!'.format(numero))
-        continue
+    if isinstance(valor, str):
+        try:
+            valor = float(valor.replace(',', '.'))
+        except ValueError:
+            erros.append('linha ({}): valor inválido!'.format(numero))
+            continue
     
     if not isinstance(data, datetime):
         erros.append('linha ({}): data inválida!'.format(numero))
@@ -36,7 +42,6 @@ for numero , linha in enumerate(ws.iter_rows(min_row=2,values_only =True),start=
     'quantidade': quantidade,
     'valor': valor,
     })
-
 print('Quantidade de erros',len(erros))
 for erro in erros:
     print(erro)
