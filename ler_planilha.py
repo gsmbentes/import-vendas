@@ -4,23 +4,50 @@ from datetime import datetime
 wb = load_workbook('vendas_exemplo.xlsx')
 ws = wb.active
 
+erros = []
+vendas_validas = []
+
 for numero , linha in enumerate(ws.iter_rows(min_row=2,values_only =True),start=2):
     data,produto,quantidade,valor=linha
+
+    if not produto:
+        erros.append('linha ({}): produto não informado!'.format(numero))
+        continue
     
     if not isinstance(quantidade,int):
-        print('linha ({}) : quantidade não é um número inteiro!'.format(numero))
+        erros.append('linha ({}) : quantidade não é um número inteiro!'.format(numero))
         continue    
     
     if quantidade <= 0:
-        print('linha ({}): quantidade deve ser maior que zero!'.format(numero))
+        erros.append('linha ({}): quantidade deve ser maior que zero!'.format(numero))
         continue
     
     if not isinstance(valor, (int, float)):
-        print('linha ({}): valor inválido!'.format(numero))
+        erros.append('linha ({}): valor inválido!'.format(numero))
         continue
     
     if not isinstance(data, datetime):
-        print('linha ({}): data inválida!'.format(numero))
+        erros.append('linha ({}): data inválida!'.format(numero))
         continue
 
-    print('{}: {} x {}'.format(produto,quantidade,valor))
+    vendas_validas.append({
+    'data': data,
+    'produto': produto,
+    'quantidade': quantidade,
+    'valor': valor,
+    })
+
+print('quantidade de erros',len(erros))
+for erro in erros:
+    print(erro)
+
+
+print(f'{len(vendas_validas)} vendas válidas')
+
+print('vendas')
+for venda in vendas_validas:
+    print(f"{venda['produto']}: {venda['quantidade']} x {venda['valor']}")
+
+print('total')
+total = sum(v['quantidade'] * v['valor'] for v in vendas_validas)
+print(f'Faturamento total: {total:.2f}')
