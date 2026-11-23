@@ -37,17 +37,17 @@ for numero , linha in enumerate(ws.iter_rows(min_row=2,values_only =True),start=
     'valor': valor,
     })
 
-print('quantidade de erros',len(erros))
+print('Quantidade de erros',len(erros))
 for erro in erros:
     print(erro)
 
 
 print(f'{len(vendas_validas)} vendas válidas')
 
-print('vendas')
+print('Vendas Feitas')
 for venda in vendas_validas:
     print(f"{venda['produto']}: {venda['quantidade']} x {venda['valor']}")
 
-print('total')
+
 total = sum(v['quantidade'] * v['valor'] for v in vendas_validas)
 print(f'Faturamento total: {total:.2f}')
