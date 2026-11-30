@@ -20,3 +20,6 @@ media/
 # Private key files
 *.pem
 *.key
+
+#libs usadas
+requirements.txt/
