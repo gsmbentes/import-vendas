@@ -1,4 +1,4 @@
-from importador import processar_planilha
+from Python_base.importador import processar_planilha
 
 vendas, erros = processar_planilha("vendas_exemplo.xlsx")
 
