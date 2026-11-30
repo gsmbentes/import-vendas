@@ -22,4 +22,4 @@ media/
 *.key
 
 #libs usadas
-requirements.txt/
+requirements.txt
